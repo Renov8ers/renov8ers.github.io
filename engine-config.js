@@ -5,5 +5,5 @@
    When none respond, the estimate form falls back to text/email/call with
    the answers prefilled, which still reaches the business line (631) 383-6322. */
 window.R8_ENGINE_URLS = [
-  "https://stumf.vimba-rigel.ts.net:8443"  // STUMF public funnel (kept current by STUMF)
+  "https://fedora.vimba-rigel.ts.net:8443"  // STUMF public funnel (kept current by STUMF)
 ];
