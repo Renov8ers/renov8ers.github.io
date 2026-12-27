@@ -131,7 +131,7 @@ section{padding:clamp(64px,8vw,116px) 0 0}h2{font-size:clamp(34px,4vw,56px)}
  .ways{grid-template-columns:1fr}.way+.way{border-left:0}.ftr-grid{grid-template-columns:1fr 1fr}.ftr-grid>div:first-child{grid-column:1/-1}
 }
 @media(max-width:760px){
- body{font-size:17px}.pin-t{font-size:0;width:26px;height:26px;padding:0;border-radius:50%;display:grid;place-items:center}.pin-t::after{content:"+";font:800 20px/1 Gabarito}.pin.has .pin-t::before{margin:-3px 0 0}.pin.has .pin-t::after{content:none}
+ body{font-size:17px}.pin-t{font-size:0;width:26px;height:26px;padding:0;border-radius:50%;display:grid;place-items:center}.pin-t::after{content:"+";font:800 20px/1 Gabarito}.pin.has .pin-t::before{margin:-4px 0 0;grid-area:1/1}.pin.has .pin-t::after{content:none}
  .pin[aria-pressed=true] .pin-t{width:32px;height:32px;box-shadow:0 0 0 3px #fff,0 3px 10px rgba(27,42,51,.4)}
  .house-svg{width:112%;margin-left:-6%}.stage .pinbox{position:absolute;inset:0 -6%}
  .planbar-in{padding:18px 20px 22px}.planbar dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}.planbar dd{font-size:23px}.planbar .btn{width:100%}
@@ -542,7 +542,7 @@ section{padding:clamp(64px,8vw,116px) 0 0}h2{font-size:clamp(34px,4vw,56px)}
     living:{t:'Living room',j:['masonry_tile','flooring','paint']},
     bedroom:{t:'Bedroom',j:['paint','bath']},
     basement:{t:'Basement',j:['basement','masonry_tile']},
-    outside:{t:'Roof and siding',j:['roof','siding','curb']},
+    outside:{t:'Roof and siding',j:['roof','siding']},
     front:{t:'Front yard',j:['curb','pavers']},
     back:{t:'Backyard',j:['pavers','deck','outdoor_kitchen']}
   };
@@ -589,16 +589,16 @@ section{padding:clamp(64px,8vw,116px) 0 0}h2{font-size:clamp(34px,4vw,56px)}
     root.setAttribute('data-area', state.area);
     Object.keys(JOBS).forEach(function(k){ root.classList.toggle('has-' + k, state.picks.indexOf(k) >= 0); });
     $$('[data-pin]').forEach(function(p){
-      var k = p.getAttribute('data-pin'), rs = ranked(AREAS[k].j), n = AREAS[k].j.filter(function(j){ return state.picks.indexOf(j) >= 0; }).length;
+      var k = p.getAttribute('data-pin'), main = calc(AREAS[k].j[0]), n = AREAS[k].j.filter(function(j){ return state.picks.indexOf(j) >= 0; }).length;
       p.setAttribute('aria-pressed', k === state.area ? 'true' : 'false'); p.classList.toggle('has', n > 0);
-      var b = p.querySelector('[data-best]'); if (b) b.textContent = '$' + rs[0].vpd.toFixed(2);
+      var b = p.querySelector('[data-best]'); if (b) b.textContent = '$' + main.vpd.toFixed(2);
     });
     $$('[data-heat]').forEach(function(g){
-      var best = ranked(AREAS[g.getAttribute('data-heat')].j)[0].vpd; g.style.fill = heat((best-mn)/(mx-mn || 1));
+      var best = calc(AREAS[g.getAttribute('data-heat')].j[0]).vpd; g.style.fill = heat((best-mn)/(mx-mn || 1));
     });
     $$('.ar').forEach(function(g){ var k = g.getAttribute('data-area'); g.classList.toggle('lit', AREAS[k] && (k === state.area || AREAS[k].j.some(function(j){ return state.picks.indexOf(j) >= 0; }))); g.classList.toggle('cur', k === state.area); });
     $('[data-area-title]').textContent = A.t;
-    swap($('[data-area-jobs]'), ranked(A.j).map(function(r){ return jobRow(r, mx, true); }));
+    swap($('[data-area-jobs]'), A.j.map(calc).map(function(r){ return jobRow(r, mx, true); }));
     var rk = $('[data-rank]'); if (rk) { swap(rk, all.map(function(r){ var li = el('li'); li.appendChild(jobRow(r, mx, false)); return li; })); }
     var ps = ranked(state.picks), lo = 0, hi = 0, p = 0, lift = 0;
     ps.forEach(function(r){ lo += r.lo; hi += r.hi; p += r.p; lift += r.lift; });
