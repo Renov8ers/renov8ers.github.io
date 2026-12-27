@@ -131,7 +131,7 @@ section{padding:clamp(64px,8vw,116px) 0 0}h2{font-size:clamp(34px,4vw,56px)}
  .ways{grid-template-columns:1fr}.way+.way{border-left:0}.ftr-grid{grid-template-columns:1fr 1fr}.ftr-grid>div:first-child{grid-column:1/-1}
 }
 @media(max-width:760px){
- body{font-size:17px}.pin-t{font-size:0;width:26px;height:26px;padding:0;border-radius:50%;display:grid;place-items:center}.pin-t::after{content:"+";font:800 20px/1 Gabarito}.pin.has .pin-t::before{margin:-4px 0 0;grid-area:1/1}.pin.has .pin-t::after{content:none}
+ body{font-size:17px}.pin-t{font-size:0;width:26px;height:26px;padding:0;border-radius:50%;display:grid;place-content:center;place-items:center}.pin-t::after{content:"+";font:800 20px/1 Gabarito}.pin.has .pin-t::before{margin:-3px 0 0}.pin.has .pin-t::after{content:none}
  .pin[aria-pressed=true] .pin-t{width:32px;height:32px;box-shadow:0 0 0 3px #fff,0 3px 10px rgba(27,42,51,.4)}
  .house-svg{width:112%;margin-left:-6%}.stage .pinbox{position:absolute;inset:0 -6%}
  .planbar-in{padding:18px 20px 22px}.planbar dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}.planbar dd{font-size:23px}.planbar .btn{width:100%}
@@ -612,7 +612,16 @@ section{padding:clamp(64px,8vw,116px) 0 0}h2{font-size:clamp(34px,4vw,56px)}
     put('vpd', has ? '$' + (lift/((lo+hi)/2)).toFixed(2) : '$0');
     $$('[data-cta]').forEach(function(a){ a.href = (root.getAttribute('data-base') || '') + 'contact.html' + (has ? '?jobs=' + encodeURIComponent(state.picks.join(',')) : '') + '#estimate'; });
   }
-  function pick(k){ if (AREAS[k]) { state.area = k; render(); } }
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pick(k){
+    if (!AREAS[k]) return;
+    state.area = k; render();
+    /* on a phone the options sit under the house: bring them into view without losing the house */
+    if (window.innerWidth <= 1060) {
+      var r = $('[data-area-jobs]').firstChild.getBoundingClientRect(), over = r.bottom - (window.innerHeight - 70);
+      if (over > 0) window.scrollBy({top: Math.min(over, 320), behavior: still ? 'auto' : 'smooth'});
+    }
+  }
   $$('[data-pin]').forEach(function(p){ p.addEventListener('click', function(){ pick(p.getAttribute('data-pin')); }); });
   var svg = $('.house-svg'); if (svg) svg.addEventListener('click', function(e){ var g = e.target.closest('[data-area]'); if (g && g !== root) pick(g.getAttribute('data-area')); });
   xs.addEventListener('input', function(){ if (!touched) { var s = +xs.value; if (s >= 400) xv.value = Math.round(s*PPSF/1000)*1000; } render(); });
