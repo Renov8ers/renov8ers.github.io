@@ -1,5 +1,5 @@
-/* Renov8ers — script.js (v4)
-   Nav, sticky action bar, reveal, before/after, ROI explorer, payment planner,
+/* Renov8ers — script.js (v5)
+   Nav, sticky action bar, before/after, payment planner,
    gallery lightbox, and the 4-step estimate questionnaire (engine + text/email fallback). */
 (function(){
   "use strict";
@@ -18,6 +18,7 @@
     curb:{t:'Curb appeal package',b:3600,p:2.8}, pavers:{t:'Paver driveway / walkway / patio',b:8800,p:3.5},
     deck:{t:'Deck rebuild (composite)',b:16400,p:4.5}, outdoor_kitchen:{t:'Outdoor kitchen',b:18500,p:4.5}
   };
+  window.R8_ROI = {margin: MARGIN, ppsf: PPSF, jobs: JOBS};   /* house.js reads the same table */
   function r50(x){ return Math.round(x/50)*50; }
   function money(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
   function priceOf(k, sqft){
@@ -45,19 +46,6 @@
   }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  /* ---- reveal on scroll ---- */
-  var rv = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, {threshold:.08, rootMargin:'0px 0px -40px 0px'});
-    rv.forEach(function(e){ io.observe(e); });
-  } else rv.forEach(function(e){ e.classList.add('in'); });
-
-  /* ---- hero ROI card bar ---- */
-  var hb = document.querySelector('#hero-roi .bar i');
-  if (hb) setTimeout(function(){ hb.style.width = hb.getAttribute('data-w') + '%'; }, 400);
-
   /* ---- before / after ---- */
   document.querySelectorAll('[data-ba]').forEach(function(ba){
     var range = ba.querySelector('.ba-range'), clip = ba.querySelector('.clip'), handle = ba.querySelector('.ba-handle');
@@ -65,53 +53,6 @@
     set(+range.value || 50);
     range.addEventListener('input', function(){ ba.classList.add('touched'); set(+range.value); });
   });
-
-  /* ---- ROI explorer ---- */
-  var xj = $('x-jobs');
-  if (xj) {
-    var xs = $('x-sqft'), xv = $('x-value'), valTouched = false;
-    xv.addEventListener('input', function(){ valTouched = true; renderX(); });
-    xs.addEventListener('input', function(){
-      if (!valTouched) { var s = +xs.value; if (s >= 400) xv.value = Math.round(s*PPSF/1000)*1000; }
-      renderX();
-    });
-    xj.addEventListener('change', renderX);
-    function renderX(){
-      var sqft = +xs.value || 1800, hv = +xv.value || sqft*PPSF;
-      var picked = [].map.call(xj.querySelectorAll('input:checked'), function(c){ return c.value; });
-      var rows = picked.map(function(k){
-        var pr = priceOf(k, sqft), lift = hv*JOBS[k].p/100;
-        return {k:k, t:JOBS[k].t, lo:pr.lo, hi:pr.hi, p:JOBS[k].p, lift:lift, vpd:lift/((pr.lo+pr.hi)/2)};
-      }).sort(function(a,b){ return b.vpd - a.vpd; });
-      var res = $('x-results'), tot = $('x-totals');
-      res.textContent = ''; tot.textContent = '';
-      if (!rows.length) { res.appendChild(el('div','empty','Pick a project to see its numbers.')); return; }
-      var mx = rows[0].vpd;
-      rows.forEach(function(r, i){
-        var d = el('div','res');
-        d.appendChild(el('div','rk', String(i+1)));
-        var m = el('div'); m.appendChild(el('div','t', r.t));
-        m.appendChild(el('div','d', money(r.lo) + ' – ' + money(r.hi) + ' · +' + r.p.toFixed(1) + '% · +' + money(r.lift) + ' lift'));
-        d.appendChild(m);
-        var v = el('div','vpd','$' + r.vpd.toFixed(2)); v.appendChild(el('small', null, 'per $1'));
-        if (r.vpd < 1) v.lastChild.textContent = 'lower return';
-        d.appendChild(v);
-        var b = el('div','bar'), bi = el('i'); b.appendChild(bi); d.appendChild(b);
-        res.appendChild(d);
-        requestAnimationFrame(function(){ bi.style.width = Math.max(4, r.vpd/mx*100) + '%'; });
-      });
-      var lo = 0, hi = 0, p = 0, lift = 0;
-      rows.forEach(function(r){ lo += r.lo; hi += r.hi; p += r.p; lift += r.lift; });
-      [['Est. total', money(lo) + '–' + money(hi), 1], ['Value boost', '+' + p.toFixed(1) + '%'],
-       ['Est. lift', '+' + money(lift), 1], ['Value per $1', '$' + (lift/((lo+hi)/2)).toFixed(2)]].forEach(function(x){
-        var m = el('div','metric'); m.appendChild(el('div','k', x[0])); m.appendChild(el('div','v num' + (x[2] ? ' white' : ''), x[1]));
-        if (x[0] === 'Est. total') m.lastChild.style.fontSize = '15px';
-        tot.appendChild(m);
-      });
-      $('x-cta').href = 'contact.html?jobs=' + encodeURIComponent(picked.join(',')) + '#estimate';
-    }
-    renderX();
-  }
 
   /* ---- payment planner ---- */
   var fa = $('fin-amt');
