@@ -20,7 +20,7 @@ STUMF Renov8ers engine (labelled estimates, never quotes).
 Honesty rules baked in: no reviews or testimonials until real ones exist, no license claims, no invented stats,
 no far-zone fee shown, crew phone numbers never shown.
 
-The site before the Daylight house redesign is kept as the tag `old-site-2026-12-27`.
+The site before the Daylight house redesign is commit `f0ba0b7`: revert to it to bring the old site back.
 
 ## Local preview
 
