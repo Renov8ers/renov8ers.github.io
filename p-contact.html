@@ -224,7 +224,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0}.qstep{display
 .qdone{padding:10px 0}.qdone .burst{width:64px;height:64px;border-radius:50%;margin-bottom:18px;display:grid;place-items:center;background:var(--amber)}.qdone .burst .ic{width:32px;height:32px;stroke-width:2.6}.qdone h3{font-size:30px;margin-bottom:8px}
 .est-out{display:grid;margin-top:18px}.est-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.est-line .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.est-line small{display:block;font-weight:700}.fallback-actions{display:grid;gap:10px;margin-top:20px}
 /* contact */
-.top-form{--lw:90px;padding-bottom:44px}.top-form .top-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"t f" "w f";grid-template-rows:auto 1fr;gap:30px clamp(28px,5vw,84px);align-items:start;padding-bottom:20px}.top-form .top-t{grid-area:t}.top-form .ways-in{grid-area:w}.top-form .qform{grid-area:f}
+.top-form{--lw:90px;padding-bottom:44px}.top-form .top-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"t f" "w f";grid-template-rows:auto 1fr;gap:30px clamp(28px,5vw,84px);align-items:start;padding-bottom:20px}.top-form .top-t{grid-area:t}.top-form .ways-in{grid-area:w}.top-form #estimate{grid-area:f;scroll-margin-top:90px}
 .ways-in{display:grid;background:#fff;border-radius:22px;padding:6px 22px}.ways-in a{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:14px 0;text-decoration:none;border-top:1px solid var(--line)}.ways-in a:first-child{border-top:0}.ways-in b{font:700 21px/1.25 Gabarito,sans-serif;white-space:nowrap}.ways-in span{color:var(--ink2);font-size:16px;text-align:right}.ways-in a:hover b{text-decoration:underline}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,40px);margin-top:36px;counter-reset:s}.steps li{counter-increment:s;border-top:3px solid var(--amber);padding-top:16px}.steps li::before{content:counter(s);font:800 44px/1 Gabarito,sans-serif;display:block;margin-bottom:10px}.steps h3{font-size:22px;margin-bottom:6px}.steps p{color:var(--ink2);font-size:17px}
 .fifty{background:var(--amber);border-radius:26px;padding:clamp(26px,3.6vw,52px);display:grid;grid-template-columns:auto 1fr auto;gap:18px clamp(22px,3.6vw,56px);align-items:center}.fifty .pr{font:800 clamp(64px,7.4vw,108px)/.9 Gabarito,sans-serif}.fifty h2{font-size:clamp(26px,2.6vw,36px)}.fifty p{margin-top:8px;max-width:44em}
@@ -242,7 +242,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0}.qstep{display
 .last.alt{margin-top:clamp(64px,8vw,116px)}
 @media(max-width:1060px){
  .top-in,.top-house .top-in,.top-form .top-in,.top-work .top-in{display:block;padding-top:28px}.top-house{--w:min(100vw - 40px,620px)}.top-house .top-t{padding-bottom:6px}.top-house .pic{width:var(--w);margin:0 auto}.top-t+*{margin-top:26px}
- .top-form .qform{margin-top:24px}.top-form .ways-in{margin-top:18px}.top-work .top-t{padding-bottom:0}.two{display:block}.two>*+*{margin-top:44px}
+ .top-form #estimate{margin-top:24px}.top-form .ways-in{margin-top:18px}.top-work .top-t{padding-bottom:0}.two{display:block}.two>*+*{margin-top:44px}
  .steps{grid-template-columns:1fr 1fr}.cards8{grid-template-columns:1fr 1fr}.fifty{grid-template-columns:auto 1fr}.fifty .btn{grid-column:1/-1}.gal figure,.gal figure:nth-child(n){grid-column:span 6}
 }
 @media(max-width:760px){
@@ -265,7 +265,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0}.qstep{display
 <button class="burger" id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
 <main id="main">
 <div class="top top-form"><div class="top-in"><div class="top-t"><h1>Your numbers in about 2 minutes.</h1><p class="sub">Answer four quick questions and we'll price it with current Long Island costs, then send you the ROI breakdown by text and email.</p></div>
-<div id="estimate" style="display:contents"><form class="qform" id="est-form" novalidate>
+<div id="estimate"><form class="qform" id="est-form" novalidate>
       <input type="text" name="website" id="f-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <h2>Get your free estimate</h2>
       <p class="muted">Free, no card, no obligation.</p>
